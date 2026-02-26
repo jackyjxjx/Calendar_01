@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<!-- saved from url= https://leehsuan.azurewebsites.net/Javascript%20%20%20and%20%20jQuery/%E8%A1%8C%E4%BA%8B%E6%9B%86-OK.html -->
+<html lang="zh-Hant-TW">
+<style>
+    .app-crx-show-flight-price-compare {
+        width: 320px;
+        overflow: hidden;
+        position: fixed;
+        border-radius: 8px;
+        right: 20px;
+        top: 20px;
+        background: #fff;
+        z-index: 999;
+        box-shadow: 0px 8px 16px 0px rgba(69, 88, 115, 0.12);
+        color: #8592a6;
+        font-size: 14px;
+        font-weight: normal;
+        letter-spacing: 0px;
+        font-family: system-ui;
+        text-align: left;
+    }
+
+        .app-crx-show-flight-price-compare .flex,
+        .app-crx-show-flight-price-compare .flex-column,
+        .app-crx-show-flight-price-compare .v-center,
+        .app-crx-show-flight-price-compare .h-center,
+        .app-crx-show-flight-price-compare .flex-column-center,
+        .app-crx-show-flight-price-compare .flex-center {
+            display: -webkit-flex;
+            display: flex;
+        }
+
+        .app-crx-show-flight-price-compare .flex1 {
+            flex: 1 1 auto;
+        }
+
+        .app-crx-show-flight-price-compare .h-flex-center,
+        .app-crx-show-flight-price-compare .h-center,
+        .app-crx-show-flight-price-compare .flex-column-center,
+        .app-crx-show-flight-price-compare .flex-center {
+            -webkit-justify-content: center;
+            justify-content: center;
+        }
+
+        .app-crx-show-flight-price-compare .v-flex-center,
+        .app-crx-show-flight-price-compare .v-center,
+        .app-crx-show-flight-price-compare .flex-center {
+            -webkit-align-items: center;
+            align-items: center;
+        }
+
+        .app-crx-show-flight-price-compare .flex-between {
+            justify-content: space-between;
+        }
+
+        .app-crx-show-flight-price-compare .flex-column {
+            flex-direction: column;
+        }
+
+        .app-crx-show-flight-price-compare .flex-column-center {
+            flex-direction: column;
+        }
+
+        .app-crx-show-flight-price-compare .ml-4 {
+            margin-left: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .mr-4 {
+            margin-right: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .mr-16 {
+            margin-right: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .ft-12 {
+            font-size: 12px;
+            line-height: 18px;
+        }
+
+        .app-crx-show-flight-price-compare .align-center {
+            align-items: center;
+        }
+
+        .app-crx-show-flight-price-compare .justify-around {
+            justify-content: space-around;
+        }
+
+        .app-crx-show-flight-price-compare .flex-wrap {
+            flex-wrap: wrap;
+        }
+
+        .app-crx-show-flight-price-compare .color-black {
+            color: #0f294d;
+        }
+
+        .app-crx-show-flight-price-compare .color-cyan {
+            color: #06aebd;
+        }
+
+        .app-crx-show-flight-price-compare .flex {
+            display: flex;
+        }
+
+        .app-crx-show-flight-price-compare .color-tertiaryBlack {
+            color: #8592a6;
+        }
+
+        .app-crx-show-flight-price-compare .color-brandBlue {
+            color: #3264ff;
+        }
+
+        .app-crx-show-flight-price-compare .f-bold {
+            font-weight: bold;
+        }
+
+        .app-crx-show-flight-price-compare .mt-4 {
+            margin-top: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-4 {
+            margin-bottom: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .f-12 {
+            font-size: 12px;
+        }
+
+        .app-crx-show-flight-price-compare .divider {
+            width: 100%;
+            height: 1px;
+            background-color: #dadfe6;
+            transform: scaleY(0.5);
+        }
+
+        .app-crx-show-flight-price-compare .mh-8 {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mh-16 {
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-8 {
+            margin-top: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-16 {
+            margin-top: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .header-wrapper {
+            display: flex;
+            align-items: center;
+            margin: 16px 16px 0;
+        }
+
+            .app-crx-show-flight-price-compare .header-wrapper.bold {
+                justify-content: flex-start;
+            }
+
+                .app-crx-show-flight-price-compare .header-wrapper.bold .header-text {
+                    font-size: 16px;
+                }
+
+            .app-crx-show-flight-price-compare .header-wrapper .header-icon {
+                width: 44px;
+                height: 44px;
+            }
+
+                .app-crx-show-flight-price-compare .header-wrapper .header-icon .img {
+                    transform: scale(0.5, 0.5);
+                    max-width: 100%;
+                    border-radius: 50%;
+                }
+
+            .app-crx-show-flight-price-compare .header-wrapper .header-text {
+                color: #3264ff;
+                font-size: 14px;
+                text-align: center;
+                font-weight: bold;
+                height: 22px;
+                letter-spacing: 0px;
+                line-height: 22px;
+            }
+
+            .app-crx-show-flight-price-compare .header-wrapper .header-close {
+                cursor: pointer;
+                position: absolute;
+                right: 6px;
+                top: 6px;
+            }
+
+                .app-crx-show-flight-price-compare .header-wrapper .header-close span {
+                    text-align: center;
+                    color: #ced2d9;
+                    font-size: 22px;
+                }
+
+                .app-crx-show-flight-price-compare .header-wrapper .header-close path {
+                    fill: #8592a6;
+                }
+
+        .app-crx-show-flight-price-compare .flex {
+            display: flex;
+        }
+
+        .app-crx-show-flight-price-compare .color-tertiaryBlack {
+            color: #8592a6;
+        }
+
+        .app-crx-show-flight-price-compare .color-brandBlue {
+            color: #3264ff;
+        }
+
+        .app-crx-show-flight-price-compare .f-bold {
+            font-weight: bold;
+        }
+
+        .app-crx-show-flight-price-compare .mt-4 {
+            margin-top: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-4 {
+            margin-bottom: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .f-12 {
+            font-size: 12px;
+        }
+
+        .app-crx-show-flight-price-compare .divider {
+            width: 100%;
+            height: 1px;
+            background-color: #dadfe6;
+            transform: scaleY(0.5);
+        }
+
+        .app-crx-show-flight-price-compare .mh-8 {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mh-16 {
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-8 {
+            margin-top: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-16 {
+            margin-top: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .flightdetail-wrapper {
+            border-radius: 0px 0px 4px 4px;
+        }
+
+        .app-crx-show-flight-price-compare .tags {
+            display: flex;
+            font-size: 12px;
+        }
+
+            .app-crx-show-flight-price-compare .tags .flight-tag {
+                background-color: rgba(50, 100, 255, 0.08);
+                color: #3264ff;
+                padding: 4px;
+                flex: 1;
+                text-align: center;
+                font-weight: bold;
+                letter-spacing: 0px;
+                line-height: 18px;
+                border-radius: 4px 4px 0px 0px;
+            }
+
+            .app-crx-show-flight-price-compare .tags .compare-tag {
+                padding: 2px 4px;
+                background: rgba(50, 100, 255, 0.08);
+                color: #3264ff;
+                border-radius: 1px;
+            }
+
+        .app-crx-show-flight-price-compare .flightdetail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .app-crx-show-flight-price-compare .flightdetail .from-wrapper .date,
+            .app-crx-show-flight-price-compare .flightdetail .to-wrapper .date {
+                margin-bottom: 4px;
+            }
+
+            .app-crx-show-flight-price-compare .flightdetail .from-wrapper .time,
+            .app-crx-show-flight-price-compare .flightdetail .to-wrapper .time {
+                color: #0f294d;
+                font-weight: 700;
+                font-size: 16px;
+                margin-bottom: 4px;
+            }
+
+            .app-crx-show-flight-price-compare .flightdetail .to-wrapper {
+                text-align: right;
+            }
+
+        .app-crx-show-flight-price-compare .flightdetail-wrapper {
+            background-color: #f5f7fa;
+            padding: 8px;
+        }
+
+            .app-crx-show-flight-price-compare .flightdetail-wrapper .airplane-icon-wrapper .airline-dashed {
+                width: 80px;
+                height: 2px;
+                background-color: #dadfe6;
+                position: relative;
+            }
+
+                .app-crx-show-flight-price-compare .flightdetail-wrapper .airplane-icon-wrapper .airline-dashed::before,
+                .app-crx-show-flight-price-compare .flightdetail-wrapper .airplane-icon-wrapper .airline-dashed::after {
+                    content: '';
+                    display: block;
+                    width: 4px;
+                    height: 4px;
+                    position: absolute;
+                    top: -1px;
+                    background-color: #dadfe6;
+                }
+
+                .app-crx-show-flight-price-compare .flightdetail-wrapper .airplane-icon-wrapper .airline-dashed::before {
+                    left: 0;
+                }
+
+                .app-crx-show-flight-price-compare .flightdetail-wrapper .airplane-icon-wrapper .airline-dashed::after {
+                    right: 0;
+                }
+
+            .app-crx-show-flight-price-compare .flightdetail-wrapper .airplane-icon-wrapper img {
+                height: 32px;
+                width: 32px;
+            }
+
+            .app-crx-show-flight-price-compare .flightdetail-wrapper .passangerInfo {
+                margin-top: 8px;
+            }
+
+                .app-crx-show-flight-price-compare .flightdetail-wrapper .passangerInfo path {
+                    fill: #06aebd !important;
+                }
+
+        .app-crx-show-flight-price-compare .flex {
+            display: flex;
+        }
+
+        .app-crx-show-flight-price-compare .color-tertiaryBlack {
+            color: #8592a6;
+        }
+
+        .app-crx-show-flight-price-compare .color-brandBlue {
+            color: #3264ff;
+        }
+
+        .app-crx-show-flight-price-compare .f-bold {
+            font-weight: bold;
+        }
+
+        .app-crx-show-flight-price-compare .mt-4 {
+            margin-top: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-4 {
+            margin-bottom: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .f-12 {
+            font-size: 12px;
+        }
+
+        .app-crx-show-flight-price-compare .divider {
+            width: 100%;
+            height: 1px;
+            background-color: #dadfe6;
+            transform: scaleY(0.5);
+        }
+
+        .app-crx-show-flight-price-compare .mh-8 {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mh-16 {
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-8 {
+            margin-top: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-16 {
+            margin-top: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .flightinfo-wrapper {
+            max-height: 50vh;
+            overflow: auto;
+        }
+
+            .app-crx-show-flight-price-compare .flightinfo-wrapper .compare-tag {
+                font-size: 14px;
+                color: #455873;
+                margin-top: 8px;
+            }
+
+                .app-crx-show-flight-price-compare .flightinfo-wrapper .compare-tag span {
+                    color: #F94C86;
+                    font-weight: bold;
+                }
+
+                .app-crx-show-flight-price-compare .flightinfo-wrapper .compare-tag.higher span {
+                    color: #06aebd;
+                }
+
+        .app-crx-show-flight-price-compare .flex {
+            display: flex;
+        }
+
+        .app-crx-show-flight-price-compare .color-tertiaryBlack {
+            color: #8592a6;
+        }
+
+        .app-crx-show-flight-price-compare .color-brandBlue {
+            color: #3264ff;
+        }
+
+        .app-crx-show-flight-price-compare .f-bold {
+            font-weight: bold;
+        }
+
+        .app-crx-show-flight-price-compare .mt-4 {
+            margin-top: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-4 {
+            margin-bottom: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .f-12 {
+            font-size: 12px;
+        }
+
+        .app-crx-show-flight-price-compare .divider {
+            width: 100%;
+            height: 1px;
+            background-color: #dadfe6;
+            transform: scaleY(0.5);
+        }
+
+        .app-crx-show-flight-price-compare .mh-8 {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mh-16 {
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-8 {
+            margin-top: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-16 {
+            margin-top: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .compare-wrapper {
+            margin: 0 16px 8px;
+        }
+
+            .app-crx-show-flight-price-compare .compare-wrapper .book-btn {
+                background: #3264ff;
+                border-radius: 2px;
+                height: 38px;
+                width: 100%;
+                cursor: pointer;
+                border: none;
+                outline: none;
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 400;
+                letter-spacing: 0px;
+                text-align: center;
+            }
+
+                .app-crx-show-flight-price-compare .compare-wrapper .book-btn:hover {
+                    background-color: #2D5AE5;
+                }
+
+        .app-crx-show-flight-price-compare .flex {
+            display: flex;
+        }
+
+        .app-crx-show-flight-price-compare .color-tertiaryBlack {
+            color: #8592a6;
+        }
+
+        .app-crx-show-flight-price-compare .color-brandBlue {
+            color: #3264ff;
+        }
+
+        .app-crx-show-flight-price-compare .f-bold {
+            font-weight: bold;
+        }
+
+        .app-crx-show-flight-price-compare .mt-4 {
+            margin-top: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-4 {
+            margin-bottom: 4px;
+        }
+
+        .app-crx-show-flight-price-compare .f-12 {
+            font-size: 12px;
+        }
+
+        .app-crx-show-flight-price-compare .divider {
+            width: 100%;
+            height: 1px;
+            background-color: #dadfe6;
+            transform: scaleY(0.5);
+        }
+
+        .app-crx-show-flight-price-compare .mh-8 {
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mh-16 {
+            margin-top: 16px;
+            margin-bottom: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-8 {
+            margin-top: 8px;
+        }
+
+        .app-crx-show-flight-price-compare .mt-16 {
+            margin-top: 16px;
+        }
+
+        .app-crx-show-flight-price-compare .mb-8 {
+            margin-bottom: 8px;
+        }
+
+    .m-chromePluginV2__content-leftimg {
+        width: 66px;
+        height: 16px;
+        background-size: cover;
+    }
+
+    .m-chromePluginV2__content-leftimg-wrapper {
+        width: 66px;
+        height: 16px;
+    }
+
+    .m-chromePluginV2__price-item {
+        justify-content: flex-end;
+        flex: 1;
+        text-align: center;
+    }
+
+    .m-chromePluginV2__price-text {
+        word-break: break-all;
+        width: 100%;
+    }
+
+    .m-chromePluginV2__price-otherbar,
+    .m-chromePluginV2__price-tripbar,
+    .m-chromePluginV2__price-tripbar-loading {
+        width: 32px;
+        border-radius: 4px 4px 0 0;
+    }
+
+    .m-chromePluginV2__price-otherbar {
+        height: 60px;
+        background: rgba(50, 100, 255, 0.32);
+    }
+
+    .m-chromePluginV2__price-tripbar {
+        height: 40px;
+        background: #3264ff;
+    }
+
+    .m-chromePluginV2__price-tripbar-loading {
+        height: 60px;
+        background: #3264ff;
+    }
+
+    .app-crx-show-flight-price-compare .loading-wrapper .loading-text {
+        padding: 0 16px 16px;
+    }
+
+    .app-crx-show-flight-price-compare .loading-wrapper .header-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+        .app-crx-show-flight-price-compare .loading-wrapper .header-icon path {
+            fill: #3264FF !important;
+        }
+
+    .app-crx-show-flight-price-compare .loading-wrapper .loading-loadgif {
+        display: flex;
+        flex-direction: column;
+        margin-left: 4px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .app-crx-show-flight-price-compare .noflight-wrapper .noflight-text {
+        margin-top: 4px;
+        overflow: hidden;
+        color: #455873;
+        font-size: 13px;
+        font-weight: normal;
+        letter-spacing: 0px;
+        line-height: 18px;
+        width: 288px;
+        margin: 0 16px 16px 16px;
+    }
+
+    .app-crx-show-flight-price-compare .flex {
+        display: flex;
+    }
+
+    .app-crx-show-flight-price-compare .color-tertiaryBlack {
+        color: #8592a6;
+    }
+
+    .app-crx-show-flight-price-compare .color-brandBlue {
+        color: #3264ff;
+    }
+
+    .app-crx-show-flight-price-compare .f-bold {
+        font-weight: bold;
+    }
+
+    .app-crx-show-flight-price-compare .mt-4 {
+        margin-top: 4px;
+    }
+
+    .app-crx-show-flight-price-compare .mb-4 {
+        margin-bottom: 4px;
+    }
+
+    .app-crx-show-flight-price-compare .f-12 {
+        font-size: 12px;
+    }
+
+    .app-crx-show-flight-price-compare .divider {
+        width: 100%;
+        height: 1px;
+        background-color: #dadfe6;
+        transform: scaleY(0.5);
+    }
+
+    .app-crx-show-flight-price-compare .mh-8 {
+        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+
+    .app-crx-show-flight-price-compare .mh-16 {
+        margin-top: 16px;
+        margin-bottom: 16px;
+    }
+
+    .app-crx-show-flight-price-compare .mt-8 {
+        margin-top: 8px;
+    }
+
+    .app-crx-show-flight-price-compare .mt-16 {
+        margin-top: 16px;
+    }
+
+    .app-crx-show-flight-price-compare .mb-8 {
+        margin-bottom: 8px;
+    }
+
+    .app-crx-show-flight-price-compare .welcome-inject-wrapper {
+        color: #fff;
+        background: #3264ff;
+    }
+
+        .app-crx-show-flight-price-compare .welcome-inject-wrapper .header-wrapper {
+            color: #fff;
+            background: #3264ff;
+        }
+
+            .app-crx-show-flight-price-compare .welcome-inject-wrapper .header-wrapper .header-icon .img {
+                display: none;
+            }
+
+            .app-crx-show-flight-price-compare .welcome-inject-wrapper .header-wrapper .header-text {
+                color: #fff;
+            }
+
+            .app-crx-show-flight-price-compare .welcome-inject-wrapper .header-wrapper .header-close span {
+                color: #fff;
+            }
+
+        .app-crx-show-flight-price-compare .welcome-inject-wrapper .content-1 {
+            margin: 16px 16px 8px 16px;
+        }
+
+        .app-crx-show-flight-price-compare .welcome-inject-wrapper .content-2 {
+            margin: 0 16px 8px 16px;
+        }
+
+            .app-crx-show-flight-price-compare .welcome-inject-wrapper .content-2 span {
+                text-decoration: underline;
+            }
+
+        .app-crx-show-flight-price-compare .welcome-inject-wrapper .trip-com-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 24px 16px 24px;
+        }
+
+            .app-crx-show-flight-price-compare .welcome-inject-wrapper .trip-com-wrapper .trip-com-logo {
+                height: 18px;
+                width: 73px;
+            }
+</style>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>行事曆</title>
+    <!-- Required meta tags -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="./js/jquery-3.2.1.slim.min.js"></script>
+    <script src="./js/popper.min.js"></script>
+    <script src="./js/bootstrap.min.js"></script>
+    <script src="./js/content-main.js"></script>
+
+    <style>
+        td:hover {
+            background-color: #83c1ff;
+        }
+
+        li:hover {
+            background-color: #3f678f;
+        }
+    </style>
+</head>
+
+<body style="font-family:微軟正黑體">
+    <div class=" mt-3" role="alert" style="height:20px;background-color:powderblue;"> </div>
+    <div class="container">
+        <div class="row alert-sccess mt-3" role="alert" style="background-color:gold;">
+            <div class="col-1">
+                <button type="button" class="btn btn-outline-secondary mt-3 ml-4" id="BtLeft" style="border:0px; color:black">
+                    &lt;
+                </button>
+            </div>
+            <div class="col-1">
+
+            </div>
+            <div class="col-8">
+                <span>
+                    <!-- 標頭年月 -->
+                    <h3 class="text-center" id="Month"></h3>
+                    <h6 class="text-center" id="Year"></h6>
+                </span>
+            </div>
+            <div class="col-1">
+                <br>
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
+                    新 增 活 動
+                </button>
+            </div>
+            <div class="col-1">
+                <button type="button" class="btn btn-outline-secondary mt-3 ml-4" id="BtRight" style="border:0px; color:black">
+                    &gt;
+                </button>
+            </div>
+        </div>
+        <div class="row mt-4 ml-1 tetext-center ">
+            <div class="col">
+                <center>
+                </center>
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th>
+                                <center>星期日</center>
+                            </th>
+                            <th>
+                                <center>星期一</center>
+                            </th>
+                            <th>
+                                <center>星期二</center>
+                            </th>
+                            <th>
+                                <center>星期三</center>
+                            </th>
+                            <th>
+                                <center>星期四</center>
+                            </th>
+                            <th>
+                                <center>星期五</center>
+                            </th>
+                            <th>
+                                <center>星期六</center>
+                            </th>
+                        </tr>
+                    </tbody>
+                    <tbody id="table_item">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-2">年 :<input type="text" id="year99" value="" style="width:70%">
+            </div>
+            <div class="col-2">月 :
+                <select style="width:70%" id="month0">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                </select>
+            </div>
+            <div class="col-2">
+                <button type="button" class="btn btn-primary" id="btnOK">確定</button>
+            </div>
+        </div>
+
+        <div class="modal fade" id="exampleModalCenter11" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">修 改 / 刪 除 活 動</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-2">
+                                    日期 :
+                                </div>
+                                <div class="col-10">
+                                    <input id="date222" type="date">
+                                </div>
+                            </div>
+                            <div class="row">
+                                &nbsp;
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    時間 :
+                                </div>
+                                <div class="col-10">
+                                    <input id="time11" type="time" value="00:00">
+                                </div>
+                            </div>
+                            <div class="row">
+                                &nbsp;
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    事情 :
+                                </div>
+                                <div class="col-10">
+                                    <input id="thing11">
+                                </div>
+                            </div>
+                            <div class="row">
+                                &nbsp;
+                            </div>
+                            <div class="row">
+                                <div class="col-2">
+                                    顏色 :
+                                </div>
+                                <div class="col-10">
+                                    <input type="color" value="#ff0000" id="colorWell11">
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="delete" data-dismiss="modal">刪 除</button>
+                        <button type="button" class="btn btn-primary" id="update" data-dismiss="modal">修 改</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col ">
+            <!-- Button trigger modal -->
+            <!-- Modal -->
+            <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLongTitle">新 增 活 動</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">×</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-2">
+                                        日期 :
+                                    </div>
+                                    <div class="col-10">
+                                        <input id="date" type="date">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    &nbsp;
+                                </div>
+                                <div class="row">
+                                    <div class="col-2">
+                                        時間 :
+                                    </div>
+                                    <div class="col-10">
+                                        <input id="time" type="time" value="00:00">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    &nbsp;
+                                </div>
+                                <div class="row">
+                                    <div class="col-2">
+                                        事情 :
+                                    </div>
+                                    <div class="col-10">
+                                        <input id="thing">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    &nbsp;
+                                </div>
+                                <div class="row">
+                                    <div class="col-2">
+                                        顏色 :
+                                    </div>
+                                    <div class="col-10">
+                                        <input type="color" value="#ff0000" id="colorWell">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">取 消</button>
+                            <button type="button" class="btn btn-primary" id="save" data-dismiss="modal">儲 存</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var today = new Date();
+
+        var today1 = new Date();
+        today1.setDate(today1.getDate());
+        document.getElementById("date").valueAsDate = today1;
+        //  document.getElementById("time").valueAsDate = new Date();
+
+        function GetYearMonthDay() {
+            var table = document.getElementById("table_item");
+            document.getElementById("Month").innerText = today.getMonth() + 1 + " 月";
+            document.getElementById("Year").innerText = today.getFullYear() + " 年";
+
+            today.setDate(1); //設定日期等於1號
+            var DonMonth = today.getMonth(); //設定當月月份後存到DonMonth，後面判斷是否為當月日期
+            while (today.getDay() != 0) { //每月第一天不等於星期日，日期就剪一，一直到星期日   !=0  => 就是設定表格星期日為第一格
+                today.setDate(today.getDate() - 1); //取得今天日期
+            }
+            for (var i = 0; i < 6; i++) {
+                var tr = document.createElement("tr");
+                tr.style = "height:90px";
+                for (var j = 0; j < 7; j++) {
+                    var td = document.createElement("td");
+
+
+                    td.innerText = today.getDate().toString();
+
+                    var mon = today.getMonth() + 1;
+
+                    if (mon.toString().length == 1) {
+                        mon = "0" + mon;
+                    }
+
+                    var dt = today.getDate();
+
+                    if (dt.toString().length == 1) {
+                        dt = "0" + dt;
+                    }
+
+                    td.id = today.getFullYear().toString() + mon + dt;
+
+                    //  console.log("1 "+td.id);
+
+
+                    td.style = "text-align: center;";
+                    if (today.getMonth() != DonMonth) {
+                        td.style = "background-color:gray;  text-align: center;color:white;";
+                    }
+                    tr.appendChild(td);
+
+                    today.setDate(today.getDate() + 1);
+                }
+                table.appendChild(tr);
+            }
+
+        }
+        var CreateTDSelector = function () {
+            document.getElementById("thing11").value = "4222";
+            $('#exampleModalCenter11').modal();
+        }
+
+        var td = document.getElementsByTagName("table_item.tr.td");
+        for (var i = 0; i < td.length; i++) {
+            //    console(i);
+            alert("111");
+            var button = td[i];
+            button.onclick = function () {
+
+            }
+        }
+
+        function ClearTable() {
+            var table = document.getElementById("table_item");
+            while (table.hasChildNodes()) {
+                table.removeChild(table.firstChild);
+            }
+        }
+
+        //讀資料庫
+        var KKey = [];
+        if (JSON.parse(localStorage.getItem("KKey")) != null) {
+            var KKey = JSON.parse(localStorage.getItem("KKey"));
+
+        }
+
+
+        GetYearMonthDay();
+        yearmonth();
+        take();
+        var aaaa1 = today.getMonth() + 1;
+        today.setMonth(today.getMonth() + 1);
+
+
+
+        function aaa() {
+
+            ClearTable();
+            GetYearMonthDay();
+            take();
+        };
+
+        document.getElementById("BtRight").onclick = function () {
+            today.setMonth(today.getMonth());
+
+
+            aaa();
+        }
+        document.getElementById("BtLeft").onclick = function () {
+
+
+            today.setMonth(today.getMonth() - 2);
+            aaa();
+        }
+
+        function yearmonth() {
+            document.getElementById("month0").value = today.getMonth();
+            document.getElementById("year99").value = today.getFullYear();
+
+            today.setMonth(document.getElementById("month0").value - 1);
+
+            today.setDate(today.getDate() - 3);
+
+        }
+        var btnOK = document.getElementById("btnOK");
+        btnOK.onclick = function () {
+            today.setMonth(document.getElementById("month0").value - 1);
+            today.setFullYear(document.getElementById("year99").value);
+
+            //  document.getElementById("aaa").innerText = today;
+
+            ClearTable();
+            GetYearMonthDay();
+            take();
+        }
+
+
+        function take() {
+
+            for (var i = 0; i < KKey.length; i++) {
+                var z1 = KKey[i].days[0].item[0].Key.substr(0, 8);
+
+                var tds = document.getElementsByTagName("td");
+                for (var ji = 0; ji <= tds.length - 1; ji++) {
+                    var tda = tds[ji];
+                    if (z1 == tda.id) {
+
+                        if ($('#' + tda.id + ' ul').length == 0) {
+                            $('#' + tda.id).append(
+                                $("<ul>").css({
+                                    "list-style-type": "none",
+                                    "padding": "0px",
+                                    "text-align": "center"
+                                })
+                            );
+                        }
+
+                    }
+                }
+            }
+
+            for (var i = 0; i < KKey.length; i++) {
+                //    alert(KKey[i].year);
+                var z1 = KKey[i].days[0].item[0].Key.substr(0, 8);
+
+                var tds = document.getElementsByTagName("td");
+                for (var ji = 0; ji <= tds.length - 1; ji++) {
+                    var tda = tds[ji];
+                    if (z1 == tda.id) {
+
+
+                        $('#' + tda.id + " ul").append(
+                            $("<li>").text(KKey[i].days[0].item[0].fromHR + "   " + KKey[i].days[0].item[0].Subject)
+                                .css("color", KKey[i].days[0].item[0].color)
+                                .attr("data-toggle", "modal")
+                                .attr("data-target", "#exampleModalCenter11")
+                                .attr("id", i)
+                                .on("click", function () {
+
+
+                                    data1 = this.id;
+                                    //      console.log(i);
+                                    //     console.log(KKey[this.id].days[0].item[0].Subject);
+                                    $('#thing11').val(KKey[this.id].days[0].item[0].Subject);
+                                    $("colorWell11").val(KKey[this.id].days[0].item[0].color);
+
+                                    //  $("time11").val(KKey[this.id].days[0].item[0].fromHR);
+                                    //         console.log(KKey[this.id].year+"-"+KKey[this.id].month+"-"+KKey[this.id].days[0].day);
+                                    //  $("date222").val(KKey[this.id].year+"-"+KKey[this.id].month+"-"+KKey[this.id].days[0].day);
+
+                                    document.getElementById("date222").value = KKey[this.id].year + "-" + KKey[this.id].month + "-" + KKey[this.id].days[0].day;
+                                    document.getElementById("time11").value = KKey[this.id].days[0].item[0].fromHR;
+
+
+                                })
+
+                        );
+
+                    }
+                    //  alert(z1);
+
+                }
+            }
+        }
+        var data1;
+        $("#delete").on("click", function () {
+
+            //  console.log(KKey.length);
+            KKey.splice(data1, 1);
+            localStorage.setItem("KKey", JSON.stringify(KKey));
+            today.setMonth(today.getMonth() - 1);
+
+            ClearTable();
+            GetYearMonthDay();
+            take();
+        });
+
+
+        $("#update").on("click", function () {
+
+            //    console.log(KKey.length);
+            KKey.splice(data1, 1);
+            localStorage.setItem("KKey", JSON.stringify(KKey));
+
+
+            var a = document.getElementById("date222").value.split("-");
+
+            var b = document.getElementById("time11").value;
+            var d = document.getElementById("thing11").value;
+            var c = document.getElementById("colorWell11").value;
+            var monthlySchedule = {
+                year: a[0],
+                month: a[1],
+                days: []
+            };
+            var dailySchedule = {
+                day: a[2],
+                item: []
+            };
+            // 年 月 日 十 分 秒 + "第幾項"
+            //新增的時候判斷'
+            var scheduleItem = {
+
+                Key: a[0] + a[1] + a[2] + b,
+                fromHR: b,
+                Subject: d,
+                color: c
+            };
+
+            dailySchedule.item.push(scheduleItem);
+            monthlySchedule.days.push(dailySchedule);
+            KKey.push(monthlySchedule);
+
+
+
+            localStorage.setItem("KKey", JSON.stringify(KKey));
+            //       console.log("1----- " + localStorage.getItem("KKey"));
+            //     console.log(JSON.parse(localStorage.getItem("KKey")));
+            //     console.log("3 " + localStorage.length);
+
+            var obj = JSON.parse(localStorage.getItem("KKey"));
+            today.setMonth(today.getMonth() - 1);
+
+            ClearTable();
+            GetYearMonthDay();
+            take();
+        });
+
+
+        var save = document.getElementById("save");
+        save.onclick = function () {
+
+            var a = document.getElementById("date").value.split("-");
+            //      console.log(document.getElementById("date").value);
+            var b = document.getElementById("time").value;
+            var d = document.getElementById("thing").value;
+            var c = document.getElementById("colorWell").value;
+            var monthlySchedule = {
+                year: a[0],
+                month: a[1],
+                days: []
+            };
+            var dailySchedule = {
+                day: a[2],
+                item: []
+            };
+            // 年 月 日 十 分 秒 + "第幾項"
+            //新增的時候判斷'
+            var scheduleItem = {
+
+                Key: a[0] + a[1] + a[2] + b,
+                fromHR: b,
+                Subject: d,
+                color: c
+            };
+
+            dailySchedule.item.push(scheduleItem);
+            monthlySchedule.days.push(dailySchedule);
+            KKey.push(monthlySchedule);
+
+            localStorage.setItem("KKey", JSON.stringify(KKey));
+            //    console.log("1----- " + localStorage.getItem("KKey"));
+            //     console.log(JSON.parse(localStorage.getItem("KKey")));
+            //    console.log("3 " + localStorage.length);
+
+            var obj = JSON.parse(localStorage.getItem("KKey"));
+
+            today.setMonth(today.getMonth() - 1);
+
+            ClearTable();
+            GetYearMonthDay();
+            take();
+        }
+    </script>
+
+    <iframe frameborder="0" scrolling="no" style="background-color: transparent; border: 0px; display: none;" src="./行事曆_files/saved_resource.html"></iframe>
+    <div id="GOOGLE_INPUT_CHEXT_FLAG" style="display: none;" input="" input_stat="{&quot;tlang&quot;:true,&quot;tsbc&quot;:true,&quot;pun&quot;:true,&quot;mk&quot;:true,&quot;ss&quot;:true}"></div>
+</body>
+</html>
